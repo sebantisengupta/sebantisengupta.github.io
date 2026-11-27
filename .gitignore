@@ -55,3 +55,6 @@ __pycache__/
 # Personal source material (CVs, notes). Never pushed; Claude reads it locally.
 private/
 master/
+
+# No README on GitHub (user preference, 2026-11-28)
+README.md
