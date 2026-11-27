@@ -1,0 +1,30 @@
+{
+  "name": "sebantisengupta.github.io",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "clean": "node scripts/cleanup.mjs --apply",
+    "clean:dry": "node scripts/cleanup.mjs"
+  },
+  "lint-staged": {
+    "*.{astro,js,mjs,ts,tsx,css,md,mdx,json,yml,yaml,html}": "prettier --write"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
+  }
+}

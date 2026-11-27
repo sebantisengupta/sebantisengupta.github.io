@@ -1,0 +1,57 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code personal overrides
+.claude/settings.local.json
+node_modules
+
+# junk from other programs (also removed by `npm run clean`)
+*.aux
+*.toc
+*.out
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.xdv
+*.dvi
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+~$*
+.~lock.*#
+desktop.ini
+*.tsbuildinfo
+.eslintcache
+__pycache__/
+*.pyc
+
+# Personal source material (CVs, notes). Never pushed; Claude reads it locally.
+private/
+master/
