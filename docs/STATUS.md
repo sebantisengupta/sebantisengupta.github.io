@@ -7,7 +7,34 @@ Personal website for Sebanti Sengupta at https://sebantisengupta.github.io, buil
 - **Main purpose:** a showcase of her professional skills.
 - **Plus:** separate pages for things she creates, both work related to her profession and hobbies.
   These grow over time, so they are content collections (one file per item).
-- **How we work:** Claude guides her through the build, step by step.
+- **How we work:** Claude guides her through the build, step by step. Everything about the site
+  should reflect her personality and character.
+
+**Design finalised:** no (design-phase rules in CLAUDE.md apply until this says yes)
+**Launched:** no (pushes publish only the noindex holding page; see the launch checklist in CLAUDE.md)
+
+## Target launch window (agreed 2026-11-28)
+
+The site is a job-hunting tool **now**: she is available immediately and looking for work. A clean,
+professional v1 that is live soon does more for her than a perfect site in three months, and design
+exploration with no deadline would expand to fill the time.
+
+- **Design exploration: two to three more threads at most** (design threads 2–4; thread 1 was
+  2026-11-28). In those threads, personality questions, reference sites and options continue as
+  normal.
+- **Then decide and build v1** from her favourite template, and launch it. **Target: v1 live by
+  2026-12-12.**
+- **After launch, keep refining.** Personality deepens through new pages, hobby projects and the
+  playable scenario, without holding back what employers need to see.
+- **Design threads used: 1 of 4.** Increment this at every wrap-up of a thread that did design work.
+  From the third design thread on, start steering toward a decision.
+
+## Design principle: the ten-second test
+
+A busy hiring manager decides within about ten seconds whether to keep reading. The first screen
+must say **what she does and why she's good at it**, at a glance: role, the core offer, and a proof
+point or two. Personality shapes **how** that's said (tone, color, type, voice), never crowds it
+out. Every design option and template gets checked against this test.
 
 ## Milestones
 
@@ -23,9 +50,11 @@ Personal website for Sebanti Sengupta at https://sebantisengupta.github.io, buil
 
 ### Build (guided)
 
-- [ ] 1. Add CVs to `private/`; Claude reads them and drafts a content inventory (skills,
-      experience, projects, hobbies)
-- [ ] 2. Choose the site's tone and look (direction, colors, type) from a few concrete options
+- [x] 1. Base CVs added (in `master/`, gitignored; `base-cv-v3` is the source of truth) and read
+- [ ] 1b. User answers: hobbies, shareable work samples. (Contact decided: LinkedIn only.)
+- [ ] 2. Find a design that reflects her personality: personality questions, reference sites and
+      options each thread; approved looks saved as templates (`docs/TEMPLATES.md`). A and B are
+      both kept open. Previews at `/preview/`; shared content in `src/data/profile.ts`.
 - [ ] 3. Site structure: home, about/experience, skills, professional work, hobbies, contact
 - [ ] 4. Base layout: header/nav, footer, design tokens, dark mode
 - [ ] 5. Home page: hero + skill highlights
@@ -37,15 +66,22 @@ Personal website for Sebanti Sengupta at https://sebantisengupta.github.io, buil
 
 ## Current focus
 
-Step 1: waiting for the CVs in `private/`.
+Design discovery, time-boxed (see "Target launch window"): personality questions (in the handover),
+reference sites (`docs/INSPIRATION.md`) and template options A and B (`docs/TEMPLATES.md`).
 
 ## Known issues
 
-- None.
+- The old "coming soon" placeholder (no noindex) stays live until the next push, which
+  replaces it with the holding page.
+- CI warns that `actions/checkout@v4`, `setup-node@v4`, `upload-pages-artifact@v3` and
+  `deploy-pages@v4` run on deprecated Node 20. They still work; bump them to their current majors.
 
 ## Ideas suggested
 
 <!-- One idea per new thread (see CLAUDE.md). Format: - YYYY-MM-DD: idea (taken up? yes/no/later) -->
+
+- 2026-11-28: A playable branching scenario built in Storyline/Rise, published as HTML5 and hosted on
+  the Work page (5–10 min, new content so no NDA issues). (Pending)
 
 ## Changelog
 
@@ -56,3 +92,12 @@ Step 1: waiting for the CVs in `private/`.
 - Added the wrap-up procedure and the session handover.
 - Set the git identity, created the GitHub repo and enabled Pages via Actions.
 - Added the gitignored `private/` folder for CVs and the "new idea every thread" rule.
+- Built template previews A (Warm editorial) and B (Navy & slate) with shared content in
+  `src/data/profile.ts`. Public contact: LinkedIn only.
+- Launch postponed until the site is finished: CI now publishes a noindex holding page instead.
+- Added the design-phase rules (personality questions, 3–4 reference sites, options, saving approved
+  templates), `docs/TEMPLATES.md`, `docs/INSPIRATION.md` and the private `private/personality.md`.
+- Added the first-prompt briefing hook: a new thread's first reply opens with everything decided for it.
+- New rules: at least one reference site from her field each thread, and push back on weak ideas.
+- Agreed a target launch window (v1 live by 2026-12-12, design exploration capped at 2–3 more
+  threads) and the ten-second test as a design principle.

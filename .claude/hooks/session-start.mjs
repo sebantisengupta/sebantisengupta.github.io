@@ -1,9 +1,11 @@
 // SessionStart: load the last handover into a new thread and remind the user of open work.
-//  - startup / clear: show open items + next steps to the user and give Claude the full handover.
+//  - startup / clear: show the user everything decided for this thread (open items, next steps,
+//    questions, idea, reference sites) and give Claude the full handover.
 //  - compact: same thread, just shortened. Nudge Claude to consider a wrap-up.
 //  - resume: the thread already has its context; do nothing.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { readHandover, briefingText } from "./lib/handover.mjs";
 
 const input = JSON.parse((await new Response(process.stdin).text()) || "{}");
 const source = input.source ?? "startup";
@@ -30,46 +32,50 @@ const IDEA =
   "why it's worth doing and roughly how big a job it is. Don't repeat anything in the 'Ideas suggested' " +
   "list in docs/STATUS.md, and record the new idea there at the next wrap-up.";
 
-const file = path.join(root, "docs", "HANDOVER.md");
-if (!existsSync(file)) {
+// Design-phase rules apply until docs/STATUS.md records "Design finalised: yes".
+const statusFile = path.join(root, "docs", "STATUS.md");
+const finalised =
+  existsSync(statusFile) &&
+  /design finalised:\s*yes/i.test(readFileSync(statusFile, "utf8"));
+const DESIGN = finalised
+  ? ""
+  : " The design is NOT finalised, so the 'Design phase' rules in CLAUDE.md apply this thread: ask " +
+    "her personality questions (start with the handover's 'Questions for you'), analyse the answers " +
+    "into private/personality.md, suggest look/feel/feature/color options grounded in them, show 3-4 " +
+    "real personal websites she hasn't seen, at least one from her field or a related one (check " +
+    "docs/INSPIRATION.md; confirm they load), and " +
+    "save the options she approves as templates (docs/TEMPLATES.md).";
+
+if (!existsSync(path.join(root, "docs", "HANDOVER.md"))) {
   out({
     hookSpecificOutput: {
       hookEventName: "SessionStart",
       additionalContext:
-        "No handover exists yet. " + IDEA.replace("Also in that", "In your"),
+        "No handover exists yet. " +
+        IDEA.replace("Also in that", "In your") +
+        DESIGN,
     },
   });
   process.exit(0);
 }
-const md = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
 
-// Pull the body of a "## <heading>" section (up to the next ## heading).
-const section = (name) => {
-  const lines = md.split("\n");
-  const start = lines.findIndex((l) =>
-    l.trim().toLowerCase().startsWith(`## ${name.toLowerCase()}`),
-  );
-  if (start === -1) return "";
-  const rest = lines.slice(start + 1);
-  const end = rest.findIndex((l) => l.startsWith("## "));
-  return (end === -1 ? rest : rest.slice(0, end)).join("\n").trim();
-};
-const title = (md.match(/^#\s+(.+)$/m) ?? [, "Handover"])[1].trim();
-const open = section("Open items") || "(none recorded)";
-const next = section("Next steps") || "(none recorded)";
+const h = readHandover(root);
 
 out({
-  systemMessage: `${title}\n\nOpen items:\n${open}\n\nNext steps:\n${next}\n\n(Full handover: docs/HANDOVER.md, status: docs/STATUS.md)`,
+  systemMessage:
+    briefingText(h) +
+    "\n\n(Full handover: docs/HANDOVER.md, status: docs/STATUS.md)",
   hookSpecificOutput: {
     hookEventName: "SessionStart",
     additionalContext:
-      "A handover from the previous thread follows. Treat it as your starting context. In your FIRST " +
-      "reply in this thread, whatever the user says, start with a short reminder of the open items and " +
-      "the next steps from it, then ask whether to continue with the first next step or do something else. " +
+      "A handover from the previous thread follows. Treat it as your starting context. Your FIRST " +
+      "reply in this thread must open with a briefing of everything decided for this thread (the " +
+      "first-prompt hook repeats this instruction with the user's first message). " +
       "Read docs/STATUS.md before you do substantial work.\n\n" +
       IDEA +
+      DESIGN +
       "\n\n" +
       "----- docs/HANDOVER.md -----\n" +
-      md,
+      h.md,
   },
 });

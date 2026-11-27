@@ -42,8 +42,13 @@ top of the Changelog. Never delete changelog history.
 Write it for a fresh Claude thread that has seen none of this conversation. It must be
 self-sufficient: specific file paths, commands, URLs, exact error messages, and decisions with their
 reasons. A new thread reads it automatically (the SessionStart hook loads it), and the hook shows the
-user the `## Open items` and `## Next steps` sections. **Keep those two headings exactly as written**
-and make every bullet short and actionable.
+user five sections: `## Open items`, `## Next steps`, `## Questions for you`,
+`## Idea for this thread` and `## Reference sites to look at` (with full URLs). They appear on the
+new thread's opening screen, and the first-prompt hook makes Claude brief the user on all of them
+before answering her first message. **Keep those headings exactly as written in the template** and
+make every bullet short and actionable. Before writing it,
+make sure `private/personality.md`, `docs/INSPIRATION.md` and `docs/TEMPLATES.md` are up to date
+with this thread's answers, suggestions and approvals.
 
 ## 4. Commit
 
@@ -98,6 +103,22 @@ Stop and ask the user only if one of these happens:
 
 1. <the very next concrete action, specific enough to start without asking>
 2. <...>
+
+## Questions for you
+
+<!-- Design phase only (see CLAUDE.md). Unanswered personality questions plus new deeper ones,
+     numbered. Answered ones move to private/personality.md. -->
+
+1. <question>
+
+## Idea for this thread
+
+<!-- The one idea suggested this thread (also logged in docs/STATUS.md "Ideas suggested"). -->
+
+## Reference sites to look at
+
+<!-- Design phase only: the 3–4 sites suggested this thread (also in docs/INSPIRATION.md), each with
+     URL, field/personality and what to look at. Note her reactions if she gave any. -->
 
 ## What this thread did
 

@@ -29,6 +29,12 @@ jobs:
       - run: npm run format:check
       - run: npm run check
       - run: npm run build
+      # Until launch, publish only the noindex "under construction" page from holding/.
+      # The real site is still built above, so CI catches errors. To launch, set the repository
+      # variable SITE_LIVE=true (see "Launch checklist" in CLAUDE.md).
+      - name: Use holding page (site not launched)
+        if: vars.SITE_LIVE != 'true'
+        run: rm -rf dist && cp -r holding dist
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

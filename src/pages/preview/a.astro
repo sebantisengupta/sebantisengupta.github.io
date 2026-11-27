@@ -1,0 +1,510 @@
+---
+// Template option A: "Warm editorial". Preview only; not linked from the live site.
+import {
+  linkedin,
+  stats,
+  work,
+  roles,
+  skills,
+  tools,
+} from "../../data/profile";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Option A: Warm editorial | Sebanti Sengupta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap nav">
+        <a class="brand" href="#top">
+          Sebanti Sengupta
+        </a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#beyond">Beyond work</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="wrap hero">
+        <p class="eyebrow">Learning Experience Designer · Vilnius</p>
+        <h1>
+          I design learning that people <em>actually use.</em>
+        </h1>
+        <p class="lede">
+          For 17 years I've helped global organisations train their people, roll
+          out new systems and communicate change, from accessible eLearning to
+          enterprise SAP rollouts.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#work">
+            See my work
+          </a>
+          <a class="btn ghost" href={linkedin} rel="noopener">
+            LinkedIn ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="wrap stats" aria-label="Highlights">
+        {stats.map((s) => (
+          <div class="stat">
+            <p class="stat-value">{s.value}</p>
+            <p class="stat-label">{s.label}</p>
+          </div>
+        ))}
+      </section>
+
+      <section id="work" class="wrap section">
+        <div class="section-head">
+          <p class="eyebrow">Selected work</p>
+          <h2>Case studies</h2>
+        </div>
+        <div class="cards">
+          {work.map((w, i) => (
+            <article class="card">
+              <p class="num">{String(i + 1).padStart(2, "0")}</p>
+              <p class="tag">{w.tag}</p>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+              <a class="more" href="#work">
+                Read the case study →
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="experience" class="band">
+        <div class="wrap section split">
+          <div class="section-head">
+            <p class="eyebrow">Experience</p>
+            <h2>Where I've worked</h2>
+            <p class="muted">
+              Instructional design, eLearning and training for clients in
+              pharma, healthcare, fintech, insurance and the public sector.
+            </p>
+          </div>
+          <ol class="roles">
+            {roles.map((r) => (
+              <li>
+                <span class="years">{r.years}</span>
+                <span>
+                  <strong>{r.title}</strong>
+                  <span class="muted"> · {r.org}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="skills" class="wrap section">
+        <div class="section-head">
+          <p class="eyebrow">Skills</p>
+          <h2>What I bring</h2>
+        </div>
+        <dl class="skills">
+          {skills.map(([name, text]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul class="chips" aria-label="Tools">
+          {tools.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="beyond" class="wrap section">
+        <div class="section-head">
+          <p class="eyebrow">Beyond work</p>
+          <h2>Things I make and do</h2>
+        </div>
+        <div class="cards">
+          <article class="card soft">
+            <p class="tag">Language</p>
+            <h3>Learning Lithuanian</h3>
+            <p>Notes from learning a new language as a learning designer.</p>
+          </article>
+          <article class="card soft">
+            <p class="tag">Travel</p>
+            <h3>Travels in Europe</h3>
+            <p>Places, photos and stories from my travels.</p>
+          </article>
+          <article class="card soft dashed">
+            <p class="tag">Coming soon</p>
+            <h3>Your hobby projects</h3>
+            <p>Each one gets its own page.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="wrap section contact">
+        <h2>Let's talk.</h2>
+        <p class="muted">
+          Open to roles in Vilnius and remote or hybrid roles across the EU.
+          Available immediately.
+        </p>
+        <a class="btn" href={linkedin} rel="noopener">
+          Connect on LinkedIn ↗
+        </a>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <p>© {new Date().getFullYear()} Sebanti Sengupta</p>
+      <a href="/preview/">← Back to the template options</a>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #faf7f2;
+    --surface: #fffdf9;
+    --band: #f2ece3;
+    --text: #22201c;
+    --muted: #5e5850;
+    --border: #e6ded2;
+    --accent: #a84a24;
+    --accent-dark: #85391b;
+    --green: #2f4a3a;
+    --display: "Fraunces", Georgia, serif;
+    --ui: "Inter", system-ui, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--ui);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--accent);
+  }
+  a:focus-visible,
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .muted {
+    color: var(--muted);
+  }
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .brand {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+  .nav nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .nav nav a:hover {
+    color: var(--text);
+  }
+
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .hero {
+    padding-top: 96px;
+    padding-bottom: 56px;
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 24px;
+    max-width: 14ch;
+  }
+  .hero h1 em {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .lede {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 58ch;
+    margin: 0 0 32px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--text);
+    color: var(--bg);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1px solid var(--text);
+    transition: background 0.2s;
+  }
+  .btn:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .btn.ghost {
+    background: transparent;
+    color: var(--text);
+  }
+  .btn.ghost:hover {
+    background: var(--band);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    padding-top: 40px;
+    padding-bottom: 72px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-value {
+    font-family: var(--display);
+    font-size: 2.6rem;
+    font-weight: 500;
+    margin: 0;
+    color: var(--green);
+  }
+  .stat-label {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+  .section-head h2,
+  .contact h2 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    letter-spacing: -0.015em;
+    margin: 0 0 32px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -18px rgb(60 40 20 / 0.35);
+  }
+  .card h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin: 0 0 10px;
+  }
+  .card p {
+    margin: 0 0 16px;
+    color: var(--muted);
+  }
+  .num {
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+  .tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--green) !important;
+  }
+  .more {
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+  .card.soft {
+    background: var(--band);
+    border-color: transparent;
+  }
+  .card.dashed {
+    background: transparent;
+    border: 1.5px dashed var(--border);
+  }
+
+  .band {
+    background: var(--band);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 48px;
+  }
+  .roles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .roles li {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .years {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px 48px;
+    margin: 0 0 40px;
+  }
+  .skills dt {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+  }
+  .skills dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips li {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.88rem;
+  }
+
+  .contact {
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .contact h2 {
+    margin-bottom: 12px;
+  }
+  .contact p {
+    margin: 0 0 28px;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 24px;
+    padding-bottom: 48px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    border-top: 1px solid var(--border);
+  }
+  .foot p {
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .split {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .hero {
+      padding-top: 56px;
+    }
+    .roles li {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+</style>
