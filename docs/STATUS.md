@@ -73,7 +73,7 @@ Agree a new launch date, then design discovery, time-boxed (see "Target launch w
 questions (in the handover), reference sites (`docs/INSPIRATION.md`) and template options A and B
 (`docs/TEMPLATES.md`).
 
-The locked page at `/dishes/` is live and finished for now.
+The locked page at `/dishes/` is live and up to date. She is looking through it again.
 
 ## Known issues
 
@@ -100,6 +100,7 @@ The locked page at `/dishes/` is live and finished for now.
   launched. How it works and the rules for it: "Locked page" in CLAUDE.md.
 - Updated the locked page twice after testing; its link stays the same. The details are in her private
   notes, not here.
+- Updated it a third time, with text corrections she approved. Same link, same look, all tests passed.
 
 ### 2026-11-28
 

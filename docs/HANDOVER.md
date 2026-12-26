@@ -1,4 +1,4 @@
-# Handover: 2026-12-26 15:30 (locked page; design thread 2 of 4 still to come)
+# Handover: 2026-12-26 16:30 (locked page updated again; design thread 2 of 4 still to come)
 
 ## Open items
 
@@ -9,24 +9,27 @@
 - Still unanswered: her hobbies and what she'll create, shareable work samples, and whether to use a
   photo in place of the initials badge (template B).
 - Her reactions to the four reference sites below are still pending.
-- Locked page (`/dishes/`): live and finished for now. One small extra is agreed for later, not
-  urgent: see "Wanted later" in `private/dishes-notes.md`.
+- Locked page (`/dishes/`): the text corrections she approved are live (commit 3a76e31). **She is going
+  to look through the live page again**, so she may come back with remarks. One small extra is agreed
+  for later, not urgent: see "Wanted later" in `private/dishes-notes.md`.
 - Backup promise: at every wrap-up, make a fresh zip in `private/` if `dishes.html`,
-  `RUNNING_LOG.md`, `private/` or `master/` changed. The latest is `private/backup-2026-12-26-2.zip`.
+  `RUNNING_LOG.md`, `private/` or `master/` changed. The latest is `private/backup-2026-12-26-3.zip`.
   She copies it to her own storage herself.
 
 ## Next steps
 
-1. Ask her for a new launch date. Two or three design threads are left, so suggest about three weeks
+1. If she has remarks about the locked page, handle those first: read `private/dishes-notes.md`, show
+   her any text change before making it, then follow "Updating the page" there.
+2. Ask her for a new launch date. Two or three design threads are left, so suggest about three weeks
    from that day.
-2. Go through "Questions for you", one question per message. Log her answers (near verbatim) and your
+3. Go through "Questions for you", one question per message. Log her answers (near verbatim) and your
    analysis in `private/personality.md`, then suggest look/feel/feature/color options grounded in
    them, each one checked against the ten-second test (`docs/STATUS.md`).
-3. Get her reactions to the reference sites below and record them in `docs/INSPIRATION.md`. Then
+4. Get her reactions to the reference sites below and record them in `docs/INSPIRATION.md`. Then
    suggest 3–4 new ones, at least one from her field or a related one.
-4. Turn any look she approves into a new preview template, registered in `docs/TEMPLATES.md`.
-5. Ask the content questions: hobbies, work samples, photo.
-6. At the wrap-up of a thread that did design work, raise "Design threads used" in `docs/STATUS.md`
+5. Turn any look she approves into a new preview template, registered in `docs/TEMPLATES.md`.
+6. Ask the content questions: hobbies, work samples, photo.
+7. At the wrap-up of a thread that did design work, raise "Design threads used" in `docs/STATUS.md`
    (it is still 1 of 4).
 
 ## Questions for you
@@ -65,12 +68,11 @@ can stay unlisted; whether the case study mentions or links to it is your choice
 
 ## What this thread did
 
-- Published a locked (encrypted) standalone page at `/dishes/` (commit 45c1eea), then updated it
-  twice with changes she approved (cb67d73, 37a9be3). The link never changed. After each update the
-  live page passed every test in Edge and Chrome. Safari and Firefox are not tested.
-- Added `scripts/lock-page.mjs` (`npm run lock:dishes`), the "Locked page" rules in `CLAUDE.md`, and
-  the `/dishes/` rules in `holding/robots.txt`. The deploy now publishes `dishes/` next to the holding
-  page.
+- Published a locked (encrypted) standalone page at `/dishes/` (commit 45c1eea), then updated it three
+  times with changes she approved (cb67d73, 37a9be3, 3a76e31). The link never changed. After each
+  update the live page passed every test in Edge and Chrome. Safari and Firefox are not tested.
+- Checked the whole text of that page, in two rounds. What was checked, how, and what changed:
+  `private/dishes-notes.md`.
 - Started `RUNNING_LOG.md` (top level, not on GitHub) and saved the page tests in
   `private/dishes-tests/`.
 - No design work on the site itself, so the design questions and sites above are carried over.
