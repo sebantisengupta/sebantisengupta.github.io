@@ -45,6 +45,7 @@ the rest of the site launches, and it stays unlisted after launch.
 - **Never commit** the readable original (`dishes.html`) or the link (`private/dishes-link.txt`).
   Don't put the key, or what the page contains, in any tracked file or commit message.
 - Don't link to it from the site or list it in a sitemap unless she asks.
+- Read `private/dishes-notes.md` before changing the page. It holds her rules for its content.
 - To update it: change `dishes.html`, run `npm run lock:dishes`, then commit
   `public/dishes/page.bin` and push. The link stays the same.
 
