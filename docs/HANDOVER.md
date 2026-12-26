@@ -1,25 +1,33 @@
-# Handover: 2026-11-28 (end of design thread 1 of 4)
+# Handover: 2026-12-26 15:30 (locked page; design thread 2 of 4 still to come)
 
 ## Open items
 
-- **Deadline: v1 live by 2026-12-12.** Design exploration is capped at 2–3 more threads (this next
-  thread is design thread 2 of 4). See "Target launch window" in `docs/STATUS.md`.
+- **New launch date needed.** The target of 2026-12-12 has passed. See "Target launch window" in
+  `docs/STATUS.md`.
 - Templates A (Warm editorial) and B (Navy & slate) are both kept open; no choice yet. Previews:
   `npm run dev`, then http://localhost:4321/preview/
 - Still unanswered: her hobbies and what she'll create, shareable work samples, and whether to use a
   photo in place of the initials badge (template B).
 - Her reactions to the four reference sites below are still pending.
+- Locked page (`/dishes/`): live and finished for now. One small extra is agreed for later, not
+  urgent: see "Wanted later" in `private/dishes-notes.md`.
+- Backup promise: at every wrap-up, make a fresh zip in `private/` if `dishes.html`,
+  `RUNNING_LOG.md`, `private/` or `master/` changed. The latest is `private/backup-2026-12-26-2.zip`.
+  She copies it to her own storage herself.
 
 ## Next steps
 
-1. Go through "Questions for you". Log her answers (near verbatim) and your analysis in
-   `private/personality.md`, then suggest look/feel/feature/color options grounded in them, each
-   one checked against the ten-second test (`docs/STATUS.md`).
-2. Get her reactions to the reference sites below and record them in `docs/INSPIRATION.md`. Then
+1. Ask her for a new launch date. Two or three design threads are left, so suggest about three weeks
+   from that day.
+2. Go through "Questions for you", one question per message. Log her answers (near verbatim) and your
+   analysis in `private/personality.md`, then suggest look/feel/feature/color options grounded in
+   them, each one checked against the ten-second test (`docs/STATUS.md`).
+3. Get her reactions to the reference sites below and record them in `docs/INSPIRATION.md`. Then
    suggest 3–4 new ones, at least one from her field or a related one.
-3. Turn any look she approves into a new preview template, registered in `docs/TEMPLATES.md`.
-4. Ask the content questions: hobbies, work samples, photo.
-5. At wrap-up, increment "Design threads used" in `docs/STATUS.md` (to 2 of 4).
+4. Turn any look she approves into a new preview template, registered in `docs/TEMPLATES.md`.
+5. Ask the content questions: hobbies, work samples, photo.
+6. At the wrap-up of a thread that did design work, raise "Design threads used" in `docs/STATUS.md`
+   (it is still 1 of 4).
 
 ## Questions for you
 
@@ -37,11 +45,11 @@
 
 ## Idea for this thread
 
-**A playable sample of your work.** Storyline and Rise courses publish to HTML5, and GitHub Pages
-can host that output as-is. Build a short branching scenario of 5–10 minutes. It could be a topic
-you know well, like a workplace ethics dilemma, or something fun like ordering coffee in Lithuanian.
-Visitors play it right on your Work page. It proves your skill far better than a description, and
-building it new avoids NDA problems. About a weekend in Storyline; about an hour to add to the site.
+**"How I designed this": a short case study of your standalone page.** What you wanted visitors to
+understand, what you tested, what you changed and why. Hiring managers in learning design look for
+exactly that thinking, and the work is already done. About an hour to write together. The page itself
+can stay unlisted; whether the case study mentions or links to it is your choice. (Suggested
+2026-12-26, no answer yet.)
 
 ## Reference sites to look at
 
@@ -57,49 +65,50 @@ building it new avoids NDA problems. About a weekend in Storyline; about an hour
 
 ## What this thread did
 
-- Set up the repo: Astro, Claude Code hooks, Husky git hooks, CI, CLAUDE.md rules, and the wrap-up
-  and handover procedure (including the first-prompt briefing hook).
-- Set her git identity (noreply email) and created the public repo
-  `sebantisengupta/sebantisengupta.github.io`.
-- Read her base CV (`master/base-cv-v3.pdf`) and wrote the site content into `src/data/profile.ts`.
-- Built template previews A and B (`src/pages/preview/`), registered in `docs/TEMPLATES.md`.
-- Switched publishing to a noindex holding page (`holding/`) until launch.
-- Added these rules to CLAUDE.md:
-  - design phase: personality questions, 3–4 reference sites each thread (at least one from her
-    field), options grounded in her personality, approved looks saved as templates;
-  - one new idea every thread;
-  - push back on weak ideas;
-  - the time-boxed launch window and the ten-second test.
+- Published a locked (encrypted) standalone page at `/dishes/` (commit 45c1eea), then updated it
+  twice with changes she approved (cb67d73, 37a9be3). The link never changed. After each update the
+  live page passed every test in Edge and Chrome. Safari and Firefox are not tested.
+- Added `scripts/lock-page.mjs` (`npm run lock:dishes`), the "Locked page" rules in `CLAUDE.md`, and
+  the `/dishes/` rules in `holding/robots.txt`. The deploy now publishes `dishes/` next to the holding
+  page.
+- Started `RUNNING_LOG.md` (top level, not on GitHub) and saved the page tests in
+  `private/dishes-tests/`.
+- No design work on the site itself, so the design questions and sites above are carried over.
 
 ## Current state
 
 - Branch / last commit: `main` / see `git log -1`
-- Live site: https://sebantisengupta.github.io serves the noindex "under construction" holding page
-  once this wrap-up's push deploys. Real deploys wait for the repo variable `SITE_LIVE=true`.
+- Live site: https://sebantisengupta.github.io serves the noindex "under construction" holding page,
+  plus the locked page at `/dishes/`. Real deploys wait for the repo variable `SITE_LIVE=true`.
 - Build: passing (`npm run check` and `npm run build`).
 
 ## Decisions and reasons
 
+- **Locked page instead of a private repo or GitHub Pro:** on the free plan a private repo takes the
+  site offline, and with Pro the published page is still public. Only encryption keeps it unreadable
+  without the full link.
 - **Astro:** fast static pages, smooth transitions and image optimisation, and room to grow into
   content collections for her work and hobby pages.
 - **Public contact is LinkedIn only.** No phone or email on the site.
-- **CVs stay local:** `master/` (base CVs; protected, never cleaned) and `private/` are gitignored,
-  because the repo is public.
+- **CVs and personal notes stay local:** `master/`, `private/`, `dishes.html` and `RUNNING_LOG.md` are
+  gitignored, because the repo is public.
 - **Holding page instead of switching Pages off:** GitHub doesn't allow switching Pages off for a
   `username.github.io` repo.
-- **Personality notes in `private/`:** they're personal, and the repo and `docs/` are public.
-- **Push-back resolved: time-boxing.** Claude pushed back on open-ended design exploration, since
-  she's job-hunting and available immediately. She agreed: 2–3 more design threads, then launch v1
-  by 2026-12-12 and keep refining after launch.
+- **Time-boxing** (she agreed after push-back, 2026-11-28): two to three more design threads, then
+  launch v1 and keep refining.
 - **The ten-second test:** the first screen must say what she does and why she's good at it.
-  Personality shapes how it's said, never crowds it out. She explicitly endorsed this.
+  Personality shapes how it's said, never crowds it out.
 
 ## Context the next thread needs
 
-- She wants to be guided, and wants the site to reflect her personality. She also values candour:
-  she welcomed the push-back and wants a sparring partner, not agreement. Keep pushing back when
-  warranted.
-- She likes the color scheme and the "classy, elevated" feel of the reference site that template B
-  is based on.
+- One question per message, short messages, ideas one at a time, and nothing built before her
+  go-ahead. The opening briefing may list everything, but should end with one question only.
+- Log every request, decision and promise in `RUNNING_LOG.md` in the same turn.
+- Before changing the locked page, read "Locked page" in `CLAUDE.md` and all of
+  `private/dishes-notes.md`: her content rules, the steps and the tests. It must keep looking and
+  acting the same unless she asks for a change. Keep its content, and the link, out of tracked files
+  and commit messages.
+- How she likes to work and what she likes: `private/personality.md`.
 - Windows machine: hooks run through Git Bash, and paths in hook input are Windows-style.
-- `lint-staged` runs Prettier on staged files at commit time; the pre-push hook runs check and build.
+- `lint-staged` runs Prettier on staged files at commit time; the pre-push hook runs check and build
+  and recreates `dist/`, which is junk.

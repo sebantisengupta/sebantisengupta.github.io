@@ -24,10 +24,13 @@ exploration with no deadline would expand to fill the time.
   normal.
 - **Then decide and build v1** from her favourite template, and launch it. **Target: v1 live by
   2026-12-12.**
+- **That date has passed (noted 2026-12-26).** She needs to agree a new one; ask at the start of the
+  next design thread.
 - **After launch, keep refining.** Personality deepens through new pages, hobby projects and the
   playable scenario, without holding back what employers need to see.
 - **Design threads used: 1 of 4.** Increment this at every wrap-up of a thread that did design work.
-  From the third design thread on, start steering toward a decision.
+  From the third design thread on, start steering toward a decision. (The thread of 2026-12-26 went
+  to the locked page, so it doesn't count.)
 
 ## Design principle: the ten-second test
 
@@ -66,15 +69,19 @@ out. Every design option and template gets checked against this test.
 
 ## Current focus
 
-Design discovery, time-boxed (see "Target launch window"): personality questions (in the handover),
-reference sites (`docs/INSPIRATION.md`) and template options A and B (`docs/TEMPLATES.md`).
+Agree a new launch date, then design discovery, time-boxed (see "Target launch window"): personality
+questions (in the handover), reference sites (`docs/INSPIRATION.md`) and template options A and B
+(`docs/TEMPLATES.md`).
+
+The locked page at `/dishes/` is live and finished for now.
 
 ## Known issues
 
-- The old "coming soon" placeholder (no noindex) stays live until the next push, which
-  replaces it with the holding page.
 - CI warns that `actions/checkout@v4`, `setup-node@v4`, `upload-pages-artifact@v3` and
-  `deploy-pages@v4` run on deprecated Node 20. They still work; bump them to their current majors.
+  `deploy-pages@v4` were made for Node 20, which is deprecated. They still work. Current majors on
+  2026-12-26: checkout v7, setup-node v7, upload-pages-artifact v5, deploy-pages v5. Bump them in a
+  commit of their own and watch the deploy.
+- The locked page is tested in Edge and Chrome only, not in Safari or Firefox.
 
 ## Ideas suggested
 
@@ -82,6 +89,7 @@ reference sites (`docs/INSPIRATION.md`) and template options A and B (`docs/TEMP
 
 - 2026-11-28: A playable branching scenario built in Storyline/Rise, published as HTML5 and hosted on
   the Work page (5–10 min, new content so no NDA issues). (Pending)
+- 2026-12-26: A short "How I designed this" case study to go with the standalone page. (Pending)
 
 ## Changelog
 
@@ -90,6 +98,8 @@ reference sites (`docs/INSPIRATION.md`) and template options A and B (`docs/TEMP
 - Published a locked (encrypted) standalone page at `/dishes/`, next to the holding page. It opens
   only with its full link and stays out of search results. The rest of the site is still not
   launched. How it works and the rules for it: "Locked page" in CLAUDE.md.
+- Updated the locked page twice after testing; its link stays the same. The details are in her private
+  notes, not here.
 
 ### 2026-11-28
 
