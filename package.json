@@ -11,7 +11,8 @@
     "format:check": "prettier --check .",
     "prepare": "husky",
     "clean": "node scripts/cleanup.mjs --apply",
-    "clean:dry": "node scripts/cleanup.mjs"
+    "clean:dry": "node scripts/cleanup.mjs",
+    "lock:dishes": "node scripts/lock-page.mjs"
   },
   "lint-staged": {
     "*.{astro,js,mjs,ts,tsx,css,md,mdx,json,yml,yaml,html}": "prettier --write"

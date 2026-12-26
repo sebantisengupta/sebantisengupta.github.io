@@ -85,6 +85,12 @@ reference sites (`docs/INSPIRATION.md`) and template options A and B (`docs/TEMP
 
 ## Changelog
 
+### 2026-12-26
+
+- Published a locked (encrypted) standalone page at `/dishes/`, next to the holding page. It opens
+  only with its full link and stays out of search results. The rest of the site is still not
+  launched. How it works and the rules for it: "Locked page" in CLAUDE.md.
+
 ### 2026-11-28
 
 - Scaffolded the Astro site with a placeholder home page.

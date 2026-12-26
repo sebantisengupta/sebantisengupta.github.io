@@ -34,6 +34,20 @@ https://sebantisengupta.github.io (a user site, so it is served from the root an
   `https://sebantisengupta.github.io` in markup; use `Astro.site` when an absolute URL is needed
   (canonical tags, Open Graph).
 
+### Locked page (`public/dishes/`)
+
+A standalone page she wants anyone with the link to be able to open, but nobody to find: not in
+search results, and protected from crawlers and scrapers (her request, 2026-12-26). It is live before
+the rest of the site launches, and it stays unlisted after launch.
+
+- The published copy is encrypted. The key is the part of the link after the `#`, which never
+  reaches a server.
+- **Never commit** the readable original (`dishes.html`) or the link (`private/dishes-link.txt`).
+  Don't put the key, or what the page contains, in any tracked file or commit message.
+- Don't link to it from the site or list it in a sitemap unless she asks.
+- To update it: change `dishes.html`, run `npm run lock:dishes`, then commit
+  `public/dishes/page.bin` and push. The link stays the same.
+
 ### Code
 
 - Astro components first. Pages ship zero JavaScript by default; keep it that way. Add client JS
@@ -134,7 +148,10 @@ reference sites suggested along with her reactions.
 ## Launch checklist (only when she says the site is finished)
 
 1. Delete `src/pages/preview/` (and keep the chosen design as the real layout).
-2. Remove every `noindex` meta tag in `src/`; add a sitemap and a real `public/robots.txt`.
+2. Remove every `noindex` meta tag in `src/` (never the one in `public/dishes/`). Add a sitemap
+   without `/dishes/`, and a real `public/robots.txt` that keeps the `/dishes/` rules from
+   `holding/robots.txt`: search engines may open `/dishes/` only to read its `noindex`, and all
+   other crawlers stay out of it.
 3. Set the repo variable: `gh variable set SITE_LIVE --body true`.
 4. Push, watch the deploy, and check the live site.
 

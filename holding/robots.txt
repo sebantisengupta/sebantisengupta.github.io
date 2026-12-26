@@ -1,2 +1,13 @@
+# Search engines may open this one page only to read its "noindex" tag and leave it out of results.
+# If it were blocked, its address could still be listed when someone posts the link in public.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: YandexBot
+User-agent: Applebot
+Allow: /dishes/$
+Disallow: /
+
+# Everyone else, AI crawlers and scrapers included, stays out.
 User-agent: *
 Disallow: /
